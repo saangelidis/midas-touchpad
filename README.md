@@ -18,3 +18,16 @@ We have included the .pkl files for the math and Greek classifier models; they w
 If you would like to see the workflow for the model(s) being built and trained/tested, delete the .pkl files and run "python classifier.py" to execute this.
 
 We came across an issue in the torch library where 'mps' wasn't recognized as a device. The directory of the trouble is provided, and removing the ( , device=mps ) part of the return of the trouble function fixed the issue.
+
+
+For final product.
+
+1. In terminal: sudo usermod -aG input $USER
+
+2. Find your mousepad and what event it controls by doing cat /proc/bus/input/devices
+
+3. Edit the device variable to have your mouse event
+
+4. Restart your machine
+
+5. Open TBD
