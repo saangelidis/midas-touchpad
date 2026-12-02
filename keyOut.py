@@ -49,7 +49,7 @@ def keyOut(predictedSymbol, model_input):
     r"\partial":         "2202",  # ∂
     r"\int":             "222B",  # ∫
     r"\cdot":            "22C5",  # ⋅
-    "-":                 "002D",  # -
+    "-":                 "002D",  # -t
     "+":                 "002B",  # +
     r"\amalg":           "2A3F",  # ⨿
     r"\cup":             "222A",  # ∪
