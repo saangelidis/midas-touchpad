@@ -6,7 +6,7 @@ import torch.nn as nn
 #
 
 class ClassifierModel(nn.Module):
-    def __init__(self, numClasses):
+    def __init__(self, numClasses : int):
         super().__init__()
 
         self.convolutions = nn.Sequential(

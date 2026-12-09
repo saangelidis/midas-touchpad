@@ -10,7 +10,7 @@ import numpy as np
 import torch
 import torch.nn.functional as F
 
-class DrawingCanvas(QWidget):
+class DrawingCanvas(QWidget): 
     """Render touchpad strokes without interpreting mouse events as drawing."""
 
     drawingChanged = pyqtSignal(bool)
@@ -25,7 +25,7 @@ class DrawingCanvas(QWidget):
         self.setAttribute(Qt.WidgetAttribute.WA_TransparentForMouseEvents, True)
         self.setFocusPolicy(Qt.FocusPolicy.NoFocus)
 
-    def addNormalizedPoint(self, x, y):
+    def addNormalizedPoint(self, x : float, y : float):
         """Append a touchpad point in [0, 1] to the current stroke."""
         x, y = float(x), float(y)
         if not (math.isfinite(x) and math.isfinite(y)):
@@ -54,7 +54,7 @@ class DrawingCanvas(QWidget):
     def hasDrawing(self):
         return any(self.strokes)
 
-    def _drawStrokes(self, painter, width, height, ink=None):
+    def _drawStrokes(self, painter : QPainter, width : int, height : int, ink=None):
         """Draw strokes with `ink` (a color or gradient); default is near-black."""
         painter.setRenderHint(QPainter.RenderHint.Antialiasing, True)
 
@@ -112,7 +112,7 @@ class DrawingCanvas(QWidget):
         painter.end()
         return image
     
-    def QImageToTensor(self, image, targetSize=32, margin=1, inkThreshold=200,
+    def QImageToTensor(self, image : QImage, targetSize=32, margin=1, inkThreshold=200,
                        strokeWidthAtTarget=2.0, binarize=True):
         """Convert a rendered sketch to a 1x32x32 float tensor shaped like HASYv2.
 
@@ -134,7 +134,7 @@ class DrawingCanvas(QWidget):
         img = torch.from_numpy(imageArray.copy()).float().div(255.0).view(1, 1, h, w)
         thresh = inkThreshold / 255.0  # strokes are #111111 (~0.07), not exactly 0
 
-        def inkBox(t):
+        def inkBox(t : torch.Tensor):
             coords = torch.nonzero(t[0, 0] < thresh, as_tuple=False)
             if coords.numel() == 0:
                 return None
@@ -183,7 +183,7 @@ class DrawingCanvas(QWidget):
         return out.squeeze(0)  # 1 x targetSize x targetSize
 
     @staticmethod
-    def saveTensorAsPng(tensor, path):
+    def saveTensorAsPng(tensor : torch.Tensor, path : str):
         """Save a 1xHxW [0,1] tensor as a PNG so you can compare it with HASYv2 images."""
         t = tensor.detach().cpu()
         h, w = t.shape[-2], t.shape[-1]

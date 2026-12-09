@@ -16,6 +16,7 @@ from PyQt6.QtWidgets import (
     QVBoxLayout,
     QWidget,
 )
+from characterMaps import CharMap
 from inference import predict, sendToKeyboard
 from .drawingCanvas import DrawingCanvas
 
@@ -320,7 +321,7 @@ class HandwritingWindow(QMainWindow):
         self.greek_button.setChecked(category == "greek")
         self.status_label.setText(f"{category.capitalize()} mode selected")
 
-    def onDrawingChanged(self, has_drawing):
+    def onDrawingChanged(self, has_drawing : bool):
         self._updateDrawingControls()
         if has_drawing and self.capture_active:
             self.status_label.setText("Sketching... release Ctrl+Shift+B when finished")
@@ -356,15 +357,23 @@ class HandwritingWindow(QMainWindow):
         self.classify_worker = worker
         self._updateDrawingControls()
         self.status_label.setText(f"Classifying with the {self.category} model...")
+        self.output_text.setReadOnly(True)
         worker.start()
 
-    def onPredicted(self, latex):
+    def onPredicted(self, latex : str):
+        characterMap = CharMap(self.classify_worker.category)
+        character = characterMap.getUnicode(latex)
+
+        cursor = self.output_text.textCursor()
+        cursor.insertText(character)
+        self.output_text.setTextCursor(cursor)
+
         self.canvas.clearCanvas()
         self.status_label.setText(
-            f"Predicted {latex}. Typing in ~3 s into the focused window..."
+            f"Predicted {character}. Typing in ~3 s into the focused window..."
         )
 
-    def onTyped(self, latex):
+    def onTyped(self, latex : str):
         self.status_label.setText(f"Typed {latex}")
 
     def onClassifyFailed(self, message):
@@ -372,9 +381,10 @@ class HandwritingWindow(QMainWindow):
 
     def onClassifyFinished(self):
         self.classify_worker = None
+        self.output_text.setReadOnly(False)
         self._updateDrawingControls()
 
-    def insertPredictedSymbol(self, character):
+    def insertPredictedSymbol(self, character : str):
         """Insert a Unicode character at the text cursor."""
         if not isinstance(character, str) or not character:
             raise ValueError("Expected a nonempty Unicode string.")
@@ -408,13 +418,13 @@ class HandwritingWindow(QMainWindow):
         self.touchpad_worker = worker
         worker.start()
 
-    def setTouchpadBounds(self, bounds):
+    def setTouchpadBounds(self, bounds : tuple):
         if not self.capture_active or self.sender() is not self.touchpad_worker:
             return
         self.touchpad_bounds = bounds
         self.status_label.setText("Sketching... release Ctrl+Shift+B when finished")
 
-    def addRawTouchPoint(self, raw_x, raw_y):
+    def addRawTouchPoint(self, raw_x : float, raw_y : float):
         if self.touchpad_bounds is None or self.sender() is not self.touchpad_worker:
             return
         (min_x, max_x), (min_y, max_y) = self.touchpad_bounds
@@ -426,7 +436,7 @@ class HandwritingWindow(QMainWindow):
         y = max(0.0, min(1.0, (raw_y - min_y) / (max_y - min_y)))
         self.addTouchPoint(x, y)
 
-    def addTouchPoint(self, x, y):
+    def addTouchPoint(self, x : float, y : float):
         if self.capture_active:
             self.canvas.addNormalizedPoint(x, y)
 
@@ -489,7 +499,7 @@ class HandwritingWindow(QMainWindow):
                 worker.wait()  # The reader polls for interruption every 0.1 seconds.
             self.touchpad_worker = None
 
-    def onTouchpadError(self, message):
+    def onTouchpadError(self, message : str):
         if self.sender() is not self.touchpad_worker:
             return
         if self.capture_active:

@@ -9,7 +9,12 @@ from classifier import trainAndSaveModel
 # Tracks previously loaded classifer models
 models = {}
 
-def loadModel(category):
+def loadModel(category : str) -> ClassifierModel:
+    '''
+    Loads a classifier model from a pickled file.
+    If the model file does not exist, it will train a new model and save it.
+    category: str, either "math" or "greek"
+    '''
     # Load correct classifier model if it hasn't been loaded yet
     if category not in models:
         if category == "math":
@@ -35,7 +40,12 @@ def loadModel(category):
 
 
 @torch.no_grad()
-def predict(tensor, category):
+def predict(tensor : torch.Tensor, category : str) -> str:
+    '''
+    Predicts the LaTeX symbol from a given input tensor using the appropriate classifier model.
+    tensor: torch.Tensor, input image tensor
+    category: str, either "math" or "greek"
+    '''
     model = loadModel(category)
     characterMap = CharMap(category)
 
@@ -51,7 +61,13 @@ def predict(tensor, category):
     return characterMap.getSymbol(index)
 
 
-def sendToKeyboard(latex, category):
+def sendToKeyboard(latex : str, category : str) -> None:
+    '''
+    Sends the predicted LaTeX symbol to the virtual keyboard for typespace output.
+    latex: str, predicted LaTeX symbol
+    category: str, either "math" or "greek"
+    '''
+
     if sys.platform != "linux":
         raise RuntimeError("Virtual keyboard requires Linux.")
 

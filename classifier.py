@@ -13,7 +13,7 @@ from characterMaps import CharMap # Our created CharMap class
 device = torch.accelerator.current_accelerator().type if torch.accelerator.is_available() else "cpu"
 print(f"Using {device} device")
 
-def buildDataset(csvPath, characterMap):
+def buildDataset(csvPath : str, characterMap : CharMap):
     '''
     Builds a training or testing dataset from a HASYv2 CSV file.
     Filters images by the selected character category and converts the images and labels into tensors.
@@ -41,7 +41,7 @@ def buildDataset(csvPath, characterMap):
 error = nn.CrossEntropyLoss() # loss function
 
 
-def trainEpoch(model, trainLoader, optimizer):
+def trainEpoch(model : ClassifierModel, trainLoader : DataLoader, optimizer : torch.optim.Adam):
     '''
     Trains a given classifier model for one epoch.
     model: ClassifierModel()
@@ -67,7 +67,7 @@ def trainEpoch(model, trainLoader, optimizer):
 
 
 @torch.no_grad() # used in testing because we want to disable gradient tracking during evaluation
-def evaluate(model, testLoader, characterMap, detailed=False):
+def evaluate(model : ClassifierModel, testLoader : DataLoader, characterMap : CharMap, detailed=False):
     '''
     Evaluates a classifier model on accuracy, precision, recall, and F1 score.
     model: ClassifierModel()
@@ -106,7 +106,7 @@ def evaluate(model, testLoader, characterMap, detailed=False):
         return accuracy
 
 
-def trainAndSaveModel(pickle_model_path, category):
+def trainAndSaveModel(pickle_model_path : str, category : str):
     '''
     Trains a ClassifierModel on all ten dataset folds and saves it in binary pickled form.
     Only reached if the pickled model file does not exist.

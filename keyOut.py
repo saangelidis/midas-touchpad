@@ -4,7 +4,6 @@
 from evdev import UInput, ecodes as e
 import time
 
-
 def typeCharacter(keyboard : UInput, charID : str) -> None:
     '''
     Writes the character of 'charID' at the typespace.
@@ -30,7 +29,7 @@ def typeCharacter(keyboard : UInput, charID : str) -> None:
 
 
 
-def keyOut(predictedSymbol, model_input):
+def keyOut(predictedSymbol : str, model_input : str) -> None:
     '''
     Converts the model's predicted LaTeX symbol into corresponding Unicode.
     Passes into typeCharacter for typespace output.
