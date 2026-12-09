@@ -130,10 +130,13 @@ class CharMap:
         category: str, either "math" or "greek"
         '''
         self.category = category
+        self.unicodeMap = {}
         if category == "math":
             self.symbols = mathOperators
+            self.unicodeMap = mathUnicodeMap
         elif category == "greek":
             self.symbols = greekChars
+            self.unicodeMap = greekUnicodeMap
         else:
             raise ValueError("Invalid category")
 
