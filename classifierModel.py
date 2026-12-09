@@ -10,23 +10,23 @@ class ClassifierModel(nn.Module):
         super().__init__()
 
         self.convolutions = nn.Sequential(
-            nn.Conv2d(1, 32, kernel_size=3, padding=1),     # convolution with 3x3 kernel
-            nn.BatchNorm2d(32),                             # number of feature maps
+            nn.Conv2d(1, 32, kernel_size=3, padding=1),     # Nx1x32x32 => Nx32x32x32 | convolve w/ 32 filters
+            nn.BatchNorm2d(32),                             # normalize
+            nn.ReLU(),                                      
+            nn.MaxPool2d(2),                                # Nx32x32x32 => Nx32x16x16 | pool w/ factor 2
+            nn.Conv2d(32, 64, kernel_size=3, padding=1),    # Nx32x16x16 => Nx64x16x16 | convolve w/ 64 filters  
+            nn.BatchNorm2d(64),                             # normalize
             nn.ReLU(),
-            nn.MaxPool2d(2),                                # reduce dimensions by half
-            nn.Conv2d(32, 64, kernel_size=3, padding=1),    # convolution with 3x3 kernel
-            nn.BatchNorm2d(64),                             # new number of feature maps
-            nn.ReLU(),
-            nn.MaxPool2d(2)
+            nn.MaxPool2d(2)                                 # Nx64x16x16 => Nx64x8x8   | pool w/ factor 2
         )
 
         self.classify = nn.Sequential(
-            nn.Flatten(),                                   # flatten image to 1 dimension
+            nn.Flatten(),                                   # flatten tensor to 1 dimension
             nn.Linear(64 * 8 * 8, 512),                     # fully connected layer with 512 neurons
             nn.ReLU(),
-            nn.Linear(512, 512),                            # learns a non-linear combination of features
+            nn.Linear(512, 512),                            
             nn.ReLU(),
-            nn.Linear(512, numClasses)                      # output neurons correspond to symbol category
+            nn.Linear(512, numClasses)                      # output is same size as num of labels we're trying to predict 
         )
 
     def forward(self, x):

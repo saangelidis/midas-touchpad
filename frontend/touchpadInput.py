@@ -2,10 +2,9 @@ import evdev
 from evdev import ecodes
 import select
 
-
 def initTouchpad():
     """
-    Returns touchpad object and its bounds
+    Returns touchpad object and its bounds.
     """
     # Touchpad event number 
     device = evdev.InputDevice('/dev/input/event12')
@@ -23,7 +22,13 @@ def initTouchpad():
 
 
 def grabAndDrawInput(device, on_point, on_stroke_end, should_stop=lambda: False):
-    """Read the same touchpad events; send raw coordinates to callbacks."""
+    """
+    Read the same touchpad events and send raw coordinates.
+    device: evdev.InputDevice
+    on_point: function called when finger moves
+    on_stroke_end: function called when finger is lifted
+    should_stop: function returns True to stop reading events
+    """
     raw_x, raw_y = 0, 0
     touching = False
 
@@ -50,7 +55,7 @@ def grabAndDrawInput(device, on_point, on_stroke_end, should_stop=lambda: False)
                     elif event.code == ecodes.ABS_Y:
                         raw_y = event.value
 
-                # Emit raw coordinate pair at the end of the hardware frame
+                # Raw coordinate pair at the end of the hardware frame
                 elif event.type == ecodes.EV_SYN and event.code == ecodes.SYN_REPORT:
                     if touching:
                         on_point(raw_x, raw_y)

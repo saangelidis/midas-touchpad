@@ -1,21 +1,16 @@
 #
 # Keyboard Output - FOR LINUX
 #
-
-import pickle
 from evdev import UInput, ecodes as e
 import time
-import numpy as np
 
 
-def typeCharacter(keyboard : UInput, charID : hex) -> None:
-    """
+def typeCharacter(keyboard : UInput, charID : str) -> None:
+    '''
     Writes the character of 'charID' at the typespace.
-
-    keyboard : UInput object - the virtual keyboard
-    charID   : the character id which python sees as integer and has to be turned to a string
-
-    """
+    keyboard: UInput object AKA the virtual keyboard
+    charID: str: Unicode ID of character in HEX
+    '''
     
     # "press" CTRL + SHIFT + U keys
     for k in ["KEY_LEFTCTRL", "KEY_LEFTSHIFT", "KEY_U"]:
@@ -39,9 +34,8 @@ def keyOut(predictedSymbol, model_input):
     '''
     Converts the model's predicted LaTeX symbol into corresponding Unicode.
     Passes into typeCharacter for typespace output.
-
     predictedSymbol: str (LaTeX)
-    model_input: str ("1" for Math, "2" for Greek"; this will be updated with the final submission's form of the user choosing the model characters subset.)
+    model_input: str ("1" for Math, "2" for Greek")
     '''
 
     mathMap = {
@@ -49,7 +43,7 @@ def keyOut(predictedSymbol, model_input):
     r"\partial":         "2202",  # ∂
     r"\int":             "222B",  # ∫
     r"\cdot":            "22C5",  # ⋅
-    "-":                 "002D",  # -t
+    "-":                 "002D",  # -
     "+":                 "002B",  # +
     r"\amalg":           "2A3F",  # ⨿
     r"\cup":             "222A",  # ∪
