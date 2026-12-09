@@ -3,7 +3,7 @@
 The code loads or trains two models, then asks to select a model and a random sample from the test data it covers.
 It then passes the data point through the model, makes a prediction and outputs the predicted character on the highlighted typespace.
 
-**To test: **
+** To test: **
 1. run the script
 2. pick a sample
 3. quickly switch to a window that has a typespace
