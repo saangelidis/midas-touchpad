@@ -2,7 +2,7 @@
 
 Midas Touchpad is a Python application that allows users to sketch math operators and Greek characters on their laptop touchpad, and insert them into the user's selected text field.
 
-The application uses two PyTorch convolutional neural networks (CNNs) trained on the HASYv2 handwritten symbol dataset. It supports 51 mathematical operators and 38 Greek characters. A PyQt6 GUI displays handwritten sketches, converts them into the 32 × 32 grayscale image format accepted by the CNNs, and passes them to the selected classifier. The predicted symbol is then typed using a Linux virtual keyboard through evdev.
+The application uses two PyTorch convolutional neural networks (CNNs) trained on the HASYv2 handwritten symbol dataset. It supports 51 mathematical operators and 38 Greek characters. A PyQt6 GUI displays handwritten sketches, converts them into the 32 × 32 grayscale image format accepted by the CNNs, and passes them to the selected classifier. The predicted character is then typed using a Linux virtual keyboard through evdev.
 
 ## Setup
 
@@ -77,11 +77,11 @@ The shell script creates the venv and launches the application with its window h
 
 Press **Ctrl+M** again to hide the interface.
 
-## Training the Models (Optional)
+## Training the Models
 
-The HASYv2 dataset is only required for model training. If both trained PKL files are present, the application can run without the dataset.
+Since both trained PKL files are present, this step is not required and the application can run without the dataset.
 
-To train the classifiers, download the HASYv2 dataset from Kaggle into a `data/` directory at the project root, including its `classification-task/` folder. Then, run:
+If the classifiers do need to be trained, download the HASYv2 dataset from Kaggle into a `data/` directory at the project root, including its `classification-task/` folder. Then, run:
 
 ```bash
 python classifier.py
@@ -89,14 +89,3 @@ python classifier.py
 
 Each missing classifier is trained and evaluated using the ten folds provided by the HASYv2 dataset. The newly trained model from Fold 10 is saved as its corresponding PKL file.
 
-## Tech Stack
-
-- Python
-- PyTorch
-- TorchMetrics
-- NumPy
-- Pandas
-- OpenCV
-- PyQt6
-- evdev
-- HASYv2 handwritten symbol dataset
