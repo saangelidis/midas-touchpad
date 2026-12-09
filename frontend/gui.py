@@ -374,7 +374,9 @@ class HandwritingWindow(QMainWindow):
         )
 
     def onTyped(self, latex : str):
-        self.status_label.setText(f"Typed {latex}")
+        characterMap = CharMap(self.classify_worker.category)
+        character = characterMap.getUnicode(latex)
+        self.status_label.setText(f"Typed {character}")
 
     def onClassifyFailed(self, message):
         self.status_label.setText(f"Classification error: {message}")
