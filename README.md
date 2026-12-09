@@ -30,4 +30,4 @@ For final product.
 
 4. Restart your machine
 
-5. Open TBD
+5. Run midas.sh
