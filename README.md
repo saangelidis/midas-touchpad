@@ -60,7 +60,7 @@ If these files were unavailable, they can be created by following the model trai
 From the project root, run:
 
 ```bash
-bash midas.sh
+./midas.sh
 ```
 
 The shell script creates the venv and launches the application with its window hidden.
